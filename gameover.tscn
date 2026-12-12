@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ccssigkx7bpk0"]
+
+[ext_resource type="Script" uid="uid://w7xbotivqtn2" path="res://gameover.gd" id="1_4nh4k"]
+
+[node name="gameover" type="Control" unique_id=681545495]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4nh4k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1000354466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.88235295)
+
+[node name="menu" type="Button" parent="ColorRect" unique_id=1173590651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="txt" type="Label" parent="ColorRect" unique_id=1336044159]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 64.0
+offset_right = 673.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 40
+text = "корабль пошёл к дну...."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="ColorRect/menu" to="." method="_on_menu_pressed"]

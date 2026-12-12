@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://btaivq6em64o3"]
+
+[ext_resource type="Script" uid="uid://dg2sp4exwqyj7" path="res://explosion.gd" id="1_vxas0"]
+[ext_resource type="Texture2D" uid="uid://ufy6mgfxd5yc" path="res://assets/shipsMiscellaneous_sheet@2.png" id="2_j4sxf"]
+
+[node name="Explosion" type="Node2D" unique_id=1881605601]
+script = ExtResource("1_vxas0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=891833604]
+texture = ExtResource("2_j4sxf")
+region_enabled = true
+region_rect = Rect2(544, 426, 42, 41)

@@ -1,0 +1,26 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://x7a3n3ahllwd"]
+
+[ext_resource type="Script" uid="uid://dd8k37jh7piyg" path="res://ai/tasks/bt_in_shoot_range.gd" id="1_4pi14"]
+[ext_resource type="Script" uid="uid://decqcguj77nok" path="res://ai/tasks/bt_shoot_player.gd" id="2_3o5rv"]
+[ext_resource type="Script" uid="uid://qfxu0531f1ft" path="res://ai/tasks/bt_patrol_path.gd" id="3_4pi14"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_mod0h"]
+
+[sub_resource type="BTCondition" id="BTCondition_omaow"]
+script = ExtResource("1_4pi14")
+
+[sub_resource type="BTAction" id="BTAction_4pi14"]
+script = ExtResource("2_3o5rv")
+
+[sub_resource type="BTSequence" id="BTSequence_3o5rv"]
+children = [SubResource("BTCondition_omaow"), SubResource("BTAction_4pi14")]
+
+[sub_resource type="BTAction" id="BTAction_3o5rv"]
+script = ExtResource("3_4pi14")
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_k374h"]
+children = [SubResource("BTSequence_3o5rv"), SubResource("BTAction_3o5rv")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_mod0h")
+root_task = SubResource("BTDynamicSelector_k374h")

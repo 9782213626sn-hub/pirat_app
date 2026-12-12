@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dg3b128u4aynw"]
+
+[ext_resource type="Script" uid="uid://dj1u71ogfwvv7" path="res://mainmenu.gd" id="1_d2nv2"]
+[ext_resource type="Texture2D" uid="uid://bb4fgb1wmja8d" path="res://UI/buttonLong_brown.png" id="2_d2nv2"]
+[ext_resource type="Texture2D" uid="uid://dnv40k3057i5i" path="res://UI/buttonLong_brown_pressed.png" id="3_igs2m"]
+[ext_resource type="Script" uid="uid://b24cee6bkptud" path="res://net.gd" id="3_wgsso"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_igs2m"]
+texture = ExtResource("2_d2nv2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3pujl"]
+texture = ExtResource("3_igs2m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lqdfc"]
+texture = ExtResource("3_igs2m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lidg2"]
+texture = ExtResource("2_d2nv2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qrn07"]
+texture = ExtResource("3_igs2m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_raimv"]
+texture = ExtResource("2_d2nv2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0y70q"]
+texture = ExtResource("3_igs2m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qy7ti"]
+texture = ExtResource("2_d2nv2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y5i8j"]
+texture = ExtResource("3_igs2m")
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wgsso"]
+
+[node name="MainMenu" type="Control" unique_id=610193889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d2nv2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1003379112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050980393, 0.078431375, 0.2509804, 1)
+
+[node name="Panel" type="PanelContainer" parent="ColorRect" unique_id=558732667]
+custom_minimum_size = Vector2(0.261, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 240.0
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ColorRect/Panel" unique_id=1034755789]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Label" type="Label" parent="ColorRect/Panel/VBox" unique_id=282316908]
+layout_mode = 2
+text = "Not My Ship!"
+
+[node name="Play" type="Button" parent="ColorRect/Panel/VBox" unique_id=1429345053]
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_igs2m")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3pujl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lqdfc")
+action_mode = 0
+text = "играть"
+
+[node name="Quit" type="Button" parent="ColorRect/Panel/VBox" unique_id=1167165849]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_lidg2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qrn07")
+action_mode = 0
+text = "выйти"
+
+[node name="Host" type="Button" parent="ColorRect/Panel/VBox" unique_id=208250017]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_raimv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0y70q")
+text = "стать хостом
+"
+
+[node name="Join" type="Button" parent="ColorRect/Panel/VBox" unique_id=1011254217]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qy7ti")
+theme_override_styles/hover = SubResource("StyleBoxTexture_y5i8j")
+text = "присоединится"
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1122764129]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -188.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.101960786, 0.2, 0.4509804, 0.70980394)
+
+[node name="net" type="Node" parent="." unique_id=775366675]
+script = ExtResource("3_wgsso")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1008524699]
+_spawnable_scenes = PackedStringArray("uid://ssk5lgkxmbrg")
+spawn_path = NodePath("..")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="MultiplayerSpawner" unique_id=1483647093]
+replication_config = SubResource("SceneReplicationConfig_wgsso")

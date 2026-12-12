@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://kv3q17356rqm"]
+
+[ext_resource type="Script" uid="uid://duwjyb2r8egvx" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://ufy6mgfxd5yc" path="res://shipsMiscellaneous_sheet@2.png" id="2_qi2p4"]
+[ext_resource type="BehaviorTree" uid="uid://x7a3n3ahllwd" path="res://behavior_tree.tres" id="3_qi2p4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g7b7a"]
+radius = 24.0
+height = 100.0
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_iifgy"]
+
+[node name="enemy" type="CharacterBody2D" unique_id=562861139]
+collision_layer = 2
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1639076905]
+texture = ExtResource("2_qi2p4")
+region_enabled = true
+region_rect = Rect2(204, 115, 66, 113)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1320690396]
+shape = SubResource("CapsuleShape2D_g7b7a")
+
+[node name="BTPlayer" type="BTPlayer" parent="." unique_id=200808846]
+behavior_tree = ExtResource("3_qi2p4")
+blackboard_plan = SubResource("BlackboardPlan_iifgy")

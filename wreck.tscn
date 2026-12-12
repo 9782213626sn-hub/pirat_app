@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d3kjqw38qgd3k"]
+
+[ext_resource type="Script" uid="uid://ddgeuv4juoeb6" path="res://wreck.gd" id="1_a4c12"]
+[ext_resource type="Texture2D" uid="uid://ufy6mgfxd5yc" path="res://assets/shipsMiscellaneous_sheet@2.png" id="2_m5rxc"]
+
+[node name="wreck" type="Node2D" unique_id=314995207]
+script = ExtResource("1_a4c12")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=534888251]
+texture = ExtResource("2_m5rxc")
+region_enabled = true
+region_rect = Rect2(204, 230, 66, 113)

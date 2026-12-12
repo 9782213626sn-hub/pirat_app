@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cf2c6scvblcu8"]
+
+[ext_resource type="Script" uid="uid://cqwe2awgip16e" path="res://player.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://b6nkl838d5d7g" path="res://assets/manBlue_stand.png" id="2_ghijl"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=404632097]
+script = ExtResource("1_ij6vw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670780835]
+texture = ExtResource("2_ghijl")

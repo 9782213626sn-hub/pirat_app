@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ct2llbsmf0jvf"]
+
+[ext_resource type="Script" uid="uid://d1pffuaog0e2c" path="res://chest.gd" id="1_8uwsg"]
+[ext_resource type="Texture2D" uid="uid://hsmn6rwkisdm" path="res://assets/RPG Chests.png" id="1_twpm2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7b7a"]
+size = Vector2(18, 16)
+
+[node name="chest" type="Area2D" unique_id=1013909165 groups=["chest"]]
+script = ExtResource("1_8uwsg")
+
+[node name="icon" type="Sprite2D" parent="." unique_id=332413642]
+texture = ExtResource("1_twpm2")
+region_enabled = true
+region_rect = Rect2(199, 8, 18, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=606727506]
+shape = SubResource("RectangleShape2D_g7b7a")
